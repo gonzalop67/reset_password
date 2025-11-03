@@ -1,0 +1,61 @@
+<?php session_start(); ?>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <div class="container">
+        <div class="row justify-content-center align-items-center vh-100">
+            <div class="col-xl-5 col-lg-5 col-md-6 col-sm-9 col-12">
+                <div class="card">
+                    <div class="card-header bg bg-primary">
+                        <p class="h4 text-white">Login</p>
+                    </div>
+
+                    <form action="../app/logica.php" method="POST">
+                        <div class="card-body">
+                            <?php
+                            if (isset($_SESSION['error'])) {
+                            ?>
+                                <div class="alert alert-danger">
+                                    <?php
+                                    echo $_SESSION['error'];
+                                    ?>
+                                </div>
+                            <?php
+                                unset($_SESSION['error']);
+                            }
+                            ?>
+
+                            <div class="form-group">
+                                <label for="name" class="form-label">Username</label>
+                                <input type="text" name="name" id="name" class="form-control">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" name="password" id="password" class="form-control">
+                            </div>
+
+                            <a href="reset_password.php">¿Olvidaste tu contraseña?</a>
+                            <a href="registrate.php">¿Eres nuevo usuario? Regístrate aquí</a>
+                        </div>
+
+                        <div class="card-footer">
+                            <button class="btn btn-primary" name="login">Entrar</button>
+                            <button type="reset" class="btn btn-danger" name="login">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
